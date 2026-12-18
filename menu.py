@@ -1,19 +1,21 @@
 import os
+from logo import TITLE_BANNER
 
 def main_menu():
     menu_active:bool = True
+    message:str = ''
     while menu_active == True:
         os.system('clear')
-        print('Welcome to Castle Storm.')
-        choice = input('\nPlease select an option,\n1. New Game\n2. Continue(WIP)\n3. Quit\n>>')
+        print(TITLE_BANNER)
+        print('Welcome to Castle Storm.\n\n      MAIN MENU')
+        choice = input('Please select an option,\n1. New Game\n2. Continue(WIP)\n3. Quit\n>>')
         match choice:
             case "1":
-                print("First option was selected")
+                message = 'First option was selected'
             case "2":
-                print("Second option was selected, this is a Work In Progress!!")
+                message = 'Second option was selected, this is a Work In Progress!!'
             case "3":
-                print("Quitting the application")
+                message = 'Quitting the application'
                 menu_active = False
             case _:
-                print("Option does not exist, please select an existing option")
-    
+                message = 'Option does not exist, please select an existing option'
