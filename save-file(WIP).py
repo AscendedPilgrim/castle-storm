@@ -1,0 +1,1 @@
+# Work in progress. This file will contain the save data of a game if one is made. 
