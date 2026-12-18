@@ -1,4 +1,5 @@
 import os
+import time
 from logo import TITLE_BANNER
 
 def main_menu():
@@ -8,6 +9,8 @@ def main_menu():
         os.system('clear')
         print(TITLE_BANNER)
         print('Welcome to Castle Storm.\n\n      MAIN MENU')
+        if message != '':
+            print(message)
         choice = input('Please select an option,\n1. New Game\n2. Continue(WIP)\n3. Quit\n>>')
         match choice:
             case "1":
@@ -15,7 +18,8 @@ def main_menu():
             case "2":
                 message = 'Second option was selected, this is a Work In Progress!!'
             case "3":
-                message = 'Quitting the application'
+                print('Quitting the application')
+                time.sleep(3)
                 menu_active = False
             case _:
                 message = 'Option does not exist, please select an existing option'
