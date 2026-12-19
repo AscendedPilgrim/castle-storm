@@ -1,5 +1,6 @@
 import os
 import time
+from characters import select_character
 from logo import TITLE_BANNER
 
 def main_menu():
@@ -14,7 +15,7 @@ def main_menu():
         choice = input('Please select an option,\n1. New Game\n2. Continue(WIP)\n3. Quit\n>>')
         match choice:
             case "1":
-                message = 'First option was selected'
+                select_character()
             case "2":
                 message = 'Second option was selected, this is a Work In Progress!!'
             case "3":
