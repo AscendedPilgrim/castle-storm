@@ -1,6 +1,7 @@
 import os
 import time
 from characters import select_character, create_character
+from game import game_loop
 from logo import TITLE_BANNER
 
 def main_menu():
@@ -16,9 +17,8 @@ def main_menu():
         match choice:
             case "1":
                 char_choice = select_character()
-                player = create_character(char_choice)
-                print(player.name)
-                break
+                hero = create_character(char_choice)
+                game_loop(hero)
             case "2":
                 message = 'Second option was selected, this is a Work In Progress!!'
             case "3":
