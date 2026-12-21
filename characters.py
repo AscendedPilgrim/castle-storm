@@ -27,4 +27,7 @@ def create_character(option) -> Player:
             return Player('Devlan', 'Ranger', 'Bow')
         case '3':
             return Player('Gwydion', 'Wizard', 'Fireball')
+
+def load_character() -> Player:
+    pass
         
