@@ -1,4 +1,4 @@
-from database import weapons
+from game.database import weapons
 
 class Player:
     def __init__(self, name, char_class, weapon):

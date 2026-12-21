@@ -1,5 +1,5 @@
 import os
-from player import Player
+from game.player import Player
 
 def select_character() -> Player:
     character_menu_active:bool = True
