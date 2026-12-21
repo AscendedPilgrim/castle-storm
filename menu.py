@@ -1,7 +1,7 @@
 import os
 import time
-from characters import select_character, create_character
-from game import game_loop
+from game.characters import select_character, create_character
+from game.ui import game_loop
 from logo import TITLE_BANNER
 
 def main_menu():

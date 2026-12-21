@@ -1,5 +1,5 @@
 import unittest
-from characters import create_character
+from game.characters import create_character
 
 class PlayerCharacters(unittest.TestCase):
     def test_warrior_option(self):
