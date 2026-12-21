@@ -23,3 +23,22 @@ weapons:dict[str, weapon] = {
         mana_cost = 20,
     )
 }
+
+@dataclass
+class Potion:
+    description: str
+    type: str
+    value: int
+
+potions:dict[str, Potion] = {
+    "health": Potion(
+        description = 'A potion which can health the drinker',
+        type = 'heath',
+        value = 50
+    ),
+    "mana": Potion(
+      description = 'A potion which can restore the mana points of the drinker',
+      type = 'mana',
+      value = 50  
+    )
+}
