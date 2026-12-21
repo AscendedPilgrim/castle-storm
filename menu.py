@@ -10,7 +10,7 @@ def main_menu():
     while menu_active == True:
         os.system('clear')
         print(TITLE_BANNER)
-        print('Welcome to Castle Storm.\n\n     MAIN MENU')
+        print('Welcome to Castle Storm.\n\n      MAIN MENU')
         if message != '':
             print(message)
         choice = input('Please select an option,\n1. New Game\n2. Continue(WIP)\n3. Quit\n>>')

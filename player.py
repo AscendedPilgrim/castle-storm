@@ -8,5 +8,14 @@ class Player:
         self.inventory:list[str] = []
         self.health:int = 100
         self.mana: int = 100
-        self.damage:int = weapons[weapon[1]]
+        self.damage:int = weapons[weapon]
+        self.location:str = 'a1'
 
+    def move(self, direction):
+        pass
+
+    def attack(self, target):
+        pass
+
+    def take_damage(self):
+        pass
