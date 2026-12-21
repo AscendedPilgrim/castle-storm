@@ -1,5 +1,3 @@
-from game.database import weapons
-
 class Player:
     def __init__(self, name, char_class, weapon):
         self.name:str = name
@@ -8,7 +6,6 @@ class Player:
         self.inventory:list[str] = []
         self.health:int = 100
         self.mana: int = 100
-        self.damage:int = weapons[weapon]
         self.location:str = 'a1'
 
     def move(self, direction):
