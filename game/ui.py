@@ -1,5 +1,6 @@
 import os
 from game.engine import process_action
+from game.world import rooms, Room
 
 def game_loop(hero) -> None:
     game_active:bool = True
@@ -7,13 +8,11 @@ def game_loop(hero) -> None:
     action:str = ''
     while game_active:
         os.system('clear')
-        if message != '':
-            print(f'Last action: {message}')
-        action = input('What would you like to do?\n>>')
-        if action.strip().lower() in ('q', 'quit'):
+        action = action_menu(hero, message)
+        if action.strip().lower() in ['q', 'quit']:
             game_active = quit_menu()
         else:
-            message = process_action(action, hero)
+            message = process_action(hero, action)
 
 def quit_menu() -> bool:
     quit_active:bool = True
@@ -27,3 +26,38 @@ def quit_menu() -> bool:
             return True
         else:
             print('Invalid entry, please try again')
+
+def action_menu(hero, message):
+    # Display room description
+    current_room:Room = rooms[hero.location]
+    print(current_room.description)
+
+    action_list:str = f'Move: {current_room.directions}'
+
+    # Display any enemies - "You see {enemy} in the room"
+    if current_room.enemy != '':
+        print(f'You see a {current_room.enemy} in the room')
+        action_list += f', Attack: {current_room.enemy}'
+
+    # Display any items - If searched then "You find: list"
+    if current_room.searched == True:
+        print(f'You have found: {current_room.items}')
+        action_list += f'Pick up: {current_room.items}'
+    else:
+        action_list += ', Search'
+    # Display previous action
+    if message != '':
+        print(message)
+
+    # Request for action
+    print('What would you like to do?')
+
+    # List of available actions - Move: {list directions}, If enemy then Attack: enemy
+    action_list += ', Quit'
+    print(action_list)
+
+    # Do action
+    action:str = input('>>')
+
+    # Return what action was done.
+    return action
