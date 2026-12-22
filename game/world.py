@@ -15,9 +15,8 @@ rooms:dict[str, Room] = {
         name = "Outside Courtyard",
         description = 'You gaze into the maw of the castle, its dark walls imposing',
         directions = ['north'],
-        enemy = 'skeleton',
-        searched = False,
-        items = ['knife', 'health potion']
+        enemy = '',
+        searched = False
     )
 }
 

@@ -11,6 +11,8 @@ def game_loop(hero) -> None:
         action = action_menu(hero, message)
         if action.strip().lower() in ['q', 'quit']:
             game_active = quit_menu()
+            if game_active == True:
+                message = 'Quit cancelled'
         else:
             message = process_action(hero, action)
 
@@ -32,7 +34,7 @@ def action_menu(hero, message):
     current_room:Room = rooms[hero.location]
     print(current_room.description)
 
-    action_list:str = f'Move: {current_room.directions}'
+    action_list:str = f'Move: {", ".join(current_room.directions)}'
 
     # Display any enemies - "You see {enemy} in the room"
     if current_room.enemy != '':
@@ -41,8 +43,8 @@ def action_menu(hero, message):
 
     # Display any items - If searched then "You find: list"
     if current_room.searched == True:
-        print(f'You have found: {current_room.items}')
-        action_list += f'Pick up: {current_room.items}'
+        print(f'You have found: {", ".join(current_room.items)}')
+        action_list += f', Pick up: {", ".join(current_room.items)}'
     else:
         action_list += ', Search'
     # Display previous action
