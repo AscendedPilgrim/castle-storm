@@ -19,7 +19,6 @@ class ActionMenu (unittest.TestCase):
             return printout.getvalue()
 
     def test_room_nothing_extra (self):
-        # Initialise
         room = Room (
             name = 'Test Room 1',
             description= 'Test Room',
@@ -27,17 +26,12 @@ class ActionMenu (unittest.TestCase):
             enemy='',
             searched=False
         )
-
-        # Test
         actual_output = self.run_action_menu(room)
-
-        # Assert
         expected_output = (
             'Test Room\n'
             'What would you like to do?\n'
             'Move: north, south, Search, Quit\n'
         )
-
         self.assertEqual(actual_output, expected_output)
 
     def test_room_enemy_only(self):
