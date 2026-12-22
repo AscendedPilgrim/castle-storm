@@ -23,6 +23,7 @@ class ActionMenu (unittest.TestCase):
             name = 'Test Room 1',
             description= 'Test Room',
             directions= ['north', 'south'],
+            connections= {'n': 'north', 's': 'south'},
             enemy='',
             searched=False
         )
@@ -39,6 +40,7 @@ class ActionMenu (unittest.TestCase):
             name = 'Test Room 1',
             description= 'Test Room',
             directions= ['north', 'south'],
+            connections= {'n': 'north', 's': 'south'},
             enemy='Goblin',
             searched=False
         )
@@ -56,6 +58,7 @@ class ActionMenu (unittest.TestCase):
             name = 'Test Room 1',
             description= 'Test Room',
             directions= ['north', 'south'],
+            connections= {'n': 'north', 's': 'south'},
             enemy='',
             searched=True,
             items=['Potion']
@@ -74,6 +77,7 @@ class ActionMenu (unittest.TestCase):
             name = 'Test Room 1',
             description= 'Test Room',
             directions= ['north', 'south'],
+            connections= {'n': 'north', 's': 'south'},
             enemy='',
             searched=True,
             items=['Potion', 'Parchment', 'Orb']
@@ -92,6 +96,7 @@ class ActionMenu (unittest.TestCase):
             name = 'Test Room 1',
             description= 'Test Room',
             directions= ['north', 'south'],
+            connections= {'n': 'north', 's': 'south'},
             enemy='Goblin',
             searched=True,
             items=['Potion']
@@ -111,6 +116,7 @@ class ActionMenu (unittest.TestCase):
             name = 'Test Room 1',
             description= 'Test Room',
             directions= ['north', 'south'],
+            connections= {'n': 'north', 's': 'south'},
             enemy='Goblin',
             searched=False,
             items=['Potion']
@@ -129,6 +135,7 @@ class ActionMenu (unittest.TestCase):
             name = 'Test Room 1',
             description= 'Test Room',
             directions= ['north'],
+            connections= {'n': 'north'},
             enemy='',
             searched=False
         )
