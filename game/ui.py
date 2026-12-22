@@ -1,6 +1,5 @@
 import os
 from game.engine import process_action
-from game.state import GameState
 from game.world import Room
 
 def game_loop(game_state) -> None:
