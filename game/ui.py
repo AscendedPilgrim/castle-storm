@@ -1,6 +1,5 @@
 import os
-from game.world import rooms
-#from game.engine import process_action
+from game.engine import process_action
 
 def game_loop(hero) -> None:
     game_active:bool = True
@@ -14,7 +13,7 @@ def game_loop(hero) -> None:
         if action.strip().lower() in ('q', 'quit'):
             game_active = quit_menu()
         else:
-            message = 'Action invalid, please input a valid action'
+            message = process_action(action, hero)
 
 def quit_menu() -> bool:
     quit_active:bool = True
