@@ -4,6 +4,7 @@ from unittest.mock import patch
 from game.ui import action_menu
 from game.world import Room
 from game.player import Player
+from game.state import GameState
 
 class ActionMenu (unittest.TestCase):
     def setUp(self):
@@ -11,11 +12,10 @@ class ActionMenu (unittest.TestCase):
         self.hero.location = 'TestRoom'
 
     def run_action_menu(self, room: Room, message:str = '') -> str:
-        test_rooms = {'TestRoom': room}
-        with patch('game.ui.rooms', test_rooms), \
-             patch("builtins.input", return_value="north"), \
+        state = GameState(hero=self.hero, rooms={'TestRoom': room})
+        with patch("builtins.input", return_value="north"), \
              patch('sys.stdout', new_callable=io.StringIO) as printout:
-            action_menu(self.hero, message)
+            action_menu(state, message)
             return printout.getvalue()
 
     def test_room_nothing_extra (self):
@@ -144,5 +144,23 @@ class ActionMenu (unittest.TestCase):
             'Test Room\n'
             'What would you like to do?\n'
             'Move: (n)orth; Search; (Q)uit\n'
+        )
+        self.assertEqual(actual_output, expected_output)
+
+    def test_room_searched_no_items(self):
+        room = Room (
+            name = 'Test Room 1',
+            description= 'Test Room',
+            directions= ['north', 'south'],
+            connections= {'n': 'north', 's': 'south'},
+            enemy='',
+            searched=True,
+            items=[]
+        )
+        actual_output = self.run_action_menu(room)
+        expected_output = (
+            'Test Room\n'
+            'What would you like to do?\n'
+            'Move: (n)orth, (s)outh; (Q)uit\n'
         )
         self.assertEqual(actual_output, expected_output)

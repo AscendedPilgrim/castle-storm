@@ -1,20 +1,21 @@
 import os
 from game.engine import process_action
-from game.world import rooms, Room
+from game.state import GameState
+from game.world import Room
 
-def game_loop(hero) -> None:
+def game_loop(game_state) -> None:
     game_active:bool = True
     message:str = ''
     action:str = ''
     while game_active:
         os.system('clear')
-        action = action_menu(hero, message)
+        action = action_menu(game_state, message)
         if action.strip().lower() in ['q', 'quit']:
             game_active = quit_menu()
             if game_active == True:
                 message = 'Quit cancelled'
         else:
-            message = process_action(hero, action)
+            message = process_action(game_state, action)
 
 def quit_menu() -> bool:
     quit_active:bool = True
@@ -23,15 +24,15 @@ def quit_menu() -> bool:
         if quit_input.strip().lower() == 'y':
             quit_active = False
             return False
-        elif quit_input == 'n':
+        elif quit_input.strip().lower() == 'n':
             quit_active = False
             return True
         else:
             print('Invalid entry, please try again')
 
-def action_menu(hero, message):
+def action_menu(game_state, message):
     # Display room description
-    current_room:Room = rooms[hero.location]
+    current_room:Room = game_state.current_room
     print(current_room.description)
 
     action_list:str = f'Move: ({current_room.directions[0][0]}){current_room.directions[0][1:]}'
@@ -45,11 +46,11 @@ def action_menu(hero, message):
         action_list += f'; Attack: {current_room.enemy}'
 
     # Display any items - If searched then "You find: list"
-    if current_room.searched == True:
+    if current_room.searched == True and current_room.items:
         print(f'You have found: {", ".join(current_room.items)}')
         action_list += f'; Pick up: {", ".join(current_room.items)}'
-    else:
-        action_list += '; Search'
+    elif current_room.searched == False:
+        action_list += '; Search'   
     # Display previous action
     if message != '':
         print(message)
