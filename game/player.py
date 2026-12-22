@@ -7,12 +7,3 @@ class Player:
         self.health:int = 100
         self.mana: int = 100
         self.location:str = 'a1'
-
-    def move(self, direction):
-        pass
-
-    def attack(self, target):
-        pass
-
-    def take_damage(self):
-        pass
