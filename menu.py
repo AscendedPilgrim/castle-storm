@@ -1,7 +1,9 @@
 import os
 import time
 from game.characters import select_character, create_character
+from game.world import rooms
 from game.ui import game_loop
+from game.state import GameState
 from logo import TITLE_BANNER
 
 def main_menu():
@@ -18,7 +20,8 @@ def main_menu():
             case "1":
                 char_choice = select_character()
                 hero = create_character(char_choice)
-                game_loop(hero)
+                game_state = GameState(hero=hero, rooms=rooms)
+                game_loop(game_state)
             case "2":
                 message = 'Second option was selected, this is a Work In Progress!!'
             case "3":
