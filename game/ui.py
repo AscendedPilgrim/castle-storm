@@ -34,19 +34,22 @@ def action_menu(hero, message):
     current_room:Room = rooms[hero.location]
     print(current_room.description)
 
-    action_list:str = f'Move: {", ".join(current_room.directions)}'
+    action_list:str = f'Move: ({current_room.directions[0][0]}){current_room.directions[0][1:]}'
+    if len(current_room.directions) > 1:
+        for each in current_room.directions[1:]:
+            action_list += f', ({each[0]}){each[1:]}'
 
     # Display any enemies - "You see {enemy} in the room"
     if current_room.enemy != '':
         print(f'You see a {current_room.enemy} in the room')
-        action_list += f', Attack: {current_room.enemy}'
+        action_list += f'; Attack: {current_room.enemy}'
 
     # Display any items - If searched then "You find: list"
     if current_room.searched == True:
         print(f'You have found: {", ".join(current_room.items)}')
-        action_list += f', Pick up: {", ".join(current_room.items)}'
+        action_list += f'; Pick up: {", ".join(current_room.items)}'
     else:
-        action_list += ', Search'
+        action_list += '; Search'
     # Display previous action
     if message != '':
         print(message)
@@ -55,7 +58,7 @@ def action_menu(hero, message):
     print('What would you like to do?')
 
     # List of available actions - Move: {list directions}, If enemy then Attack: enemy
-    action_list += ', Quit'
+    action_list += '; (Q)uit'
     print(action_list)
 
     # Do action
