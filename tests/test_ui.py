@@ -1,0 +1,131 @@
+import io
+import unittest
+from unittest.mock import patch
+from game.ui import action_menu
+from game.world import Room
+from game.player import Player
+
+class ActionMenu (unittest.TestCase):
+    def setUp(self):
+        self.hero = Player('Test Hero', 'Tester', 'Fireball')
+        self.hero.location = 'TestRoom'
+
+    def run_action_menu(self, room: Room, message:str = '') -> str:
+        test_rooms = {'TestRoom': room}
+        with patch('game.ui.rooms', test_rooms), \
+             patch("builtins.input", return_value="north"), \
+             patch('sys.stdout', new_callable=io.StringIO) as printout:
+            action_menu(self.hero, message)
+            return printout.getvalue()
+
+    def test_room_nothing_extra (self):
+        # Initialise
+        room = Room (
+            name = 'Test Room 1',
+            description= 'Test Room',
+            directions= ['north', 'south'],
+            enemy='',
+            searched=False
+        )
+
+        # Test
+        actual_output = self.run_action_menu(room)
+
+        # Assert
+        expected_output = (
+            'Test Room\n'
+            'What would you like to do?\n'
+            'Move: north, south, Search, Quit\n'
+        )
+
+        self.assertEqual(actual_output, expected_output)
+
+    def test_room_enemy_only(self):
+        room = Room (
+            name = 'Test Room 1',
+            description= 'Test Room',
+            directions= ['north', 'south'],
+            enemy='Goblin',
+            searched=False
+        )
+        actual_output = self.run_action_menu(room)
+        expected_output = (
+            'Test Room\n'
+            'You see a Goblin in the room\n'
+            'What would you like to do?\n'
+            'Move: north, south, Attack: Goblin, Search, Quit\n'
+        )
+        self.assertEqual(actual_output, expected_output)
+
+    def test_room_one_item_only(self):
+        room = Room (
+            name = 'Test Room 1',
+            description= 'Test Room',
+            directions= ['north', 'south'],
+            enemy='',
+            searched=True,
+            items=['Potion']
+        )
+        actual_output = self.run_action_menu(room)
+        expected_output = (
+            'Test Room\n'
+            'You have found: Potion\n'
+            'What would you like to do?\n'
+            'Move: north, south, Pick up: Potion, Quit\n'
+        )
+        self.assertEqual(actual_output, expected_output)
+
+    def test_room_items_only(self):
+        room = Room (
+            name = 'Test Room 1',
+            description= 'Test Room',
+            directions= ['north', 'south'],
+            enemy='',
+            searched=True,
+            items=['Potion', 'Parchment', 'Orb']
+        )
+        actual_output = self.run_action_menu(room)
+        expected_output = (
+            'Test Room\n'
+            'You have found: Potion, Parchment, Orb\n'
+            'What would you like to do?\n'
+            'Move: north, south, Pick up: Potion, Parchment, Orb, Quit\n'
+        )
+        self.assertEqual(actual_output, expected_output)
+
+    def test_room_items_and_enemy(self):
+        room = Room (
+            name = 'Test Room 1',
+            description= 'Test Room',
+            directions= ['north', 'south'],
+            enemy='Goblin',
+            searched=True,
+            items=['Potion']
+        )
+        actual_output = self.run_action_menu(room)
+        expected_output = (
+            'Test Room\n'
+            'You see a Goblin in the room\n'
+            'You have found: Potion\n'
+            'What would you like to do?\n'
+            'Move: north, south, Attack: Goblin, Pick up: Potion, Quit\n'
+        )
+        self.assertEqual(actual_output, expected_output)
+
+    def test_room_items_unsearched(self):
+        room = Room (
+            name = 'Test Room 1',
+            description= 'Test Room',
+            directions= ['north', 'south'],
+            enemy='Goblin',
+            searched=False,
+            items=['Potion']
+        )
+        actual_output = self.run_action_menu(room)
+        expected_output = (
+            'Test Room\n'
+            'You see a Goblin in the room\n'
+            'What would you like to do?\n'
+            'Move: north, south, Attack: Goblin, Search, Quit\n'
+        )
+        self.assertEqual(actual_output, expected_output)
