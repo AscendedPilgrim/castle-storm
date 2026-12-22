@@ -6,4 +6,4 @@ class Player:
         self.inventory:list[str] = []
         self.health:int = 100
         self.mana: int = 100
-        self.location:str = 'a1'
+        self.location:str = 'b1'
