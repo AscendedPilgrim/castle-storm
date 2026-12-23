@@ -38,10 +38,12 @@ class TestEngine(unittest.TestCase):
         self.assertEqual(result_message, 'You have moved north')
 
     def test_action_move_invalid_direction(self):
-        pass
+        result_message:str = process_action(self.state, 'east')
+        self.assertEqual(result_message, 'Invalid direction')
 
     def test_action_invalid_command(self):
-        pass
+        result_message:str = process_action(self.state, 'walking')
+        self.assertEqual(result_message, 'Invalid action')
 
     def test_action_pickup(self):
         pass
