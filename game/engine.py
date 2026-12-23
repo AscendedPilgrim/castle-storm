@@ -18,8 +18,19 @@ def move_location(game_state, direction) -> str:
     # Validations to check if the direction exists in the room. 
     current_room = game_state.current_room
     if direction in current_room.connections:
-        game_state.hero.location = current_room.connections[direction]    
-        return 'Player has moved'
+        game_state.hero.location = current_room.connections[direction]
+        direction_name:str = direction
+        if len(direction_name) < 2:
+            match direction_name:
+                case 'n':
+                    direction_name = 'north'
+                case 's':
+                    direction_name = 'south'
+                case 'w':
+                    direction_name = 'west'
+                case 'e':
+                    direction_name = 'east'
+        return f'You have moved {direction_name}'
     else:
         return 'Invalid direction'
 
