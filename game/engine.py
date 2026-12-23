@@ -17,8 +17,8 @@ def process_action(game_state, action:str) -> str:
 def move_location(game_state, direction) -> str:
     # Validations to check if the direction exists in the room. 
     current_room = game_state.current_room
-    if direction in current_room.connections:
-        game_state.hero.location = current_room.connections[direction]
+    if direction[0] in current_room.connections:
+        game_state.hero.location = current_room.connections[direction[0]]
         direction_name:str = direction
         if len(direction_name) < 2:
             match direction_name:
