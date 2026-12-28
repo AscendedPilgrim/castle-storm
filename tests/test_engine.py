@@ -9,6 +9,7 @@ class TestEngine(unittest.TestCase):
     def setUp(self):
         self.hero = Player("Test Hero", "Tester", "Fireball")
         self.hero.location = "Test Room"
+        self.hero.inventory = ['Health Potion', 'Mana Potion']
         self.rooms = {
             "Test Room": Room(
             name = 'Test Room 1',
@@ -50,4 +51,8 @@ class TestEngine(unittest.TestCase):
 
     def test_action_pickup_no_search(self):
         pass
+
+    def test_action_check_inventory(self):
+        result_message:str = process_action(self.state, 'inv')
+        self.assertEqual(result_message, 'You have the following in your inventory: Health Potion, Mana Potion')
 

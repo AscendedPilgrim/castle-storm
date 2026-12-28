@@ -1,15 +1,36 @@
+Top Floor
+
+       [H2]B
+        ||
+       [H1]v
 
 
+Second Floor
+
+       [E4]^
+        ||DL
+       [E3]---[F3]---[G4]K
+        ||
+[D2]---[E2]---[F2]---[G2]
+        ||            ||
+       [E1]v         [G1]
 
 
+Ground Floor
 
+       [B4]^  [C4]v
+        ||     ||
+[A3]---[B3]---[C3]
+        ||
+       [B2]
+        ||
+       [B1]
 
-
-
-          [B4]  [C4]
-           ||    ||
-    [A3]--[B3]--[C3]
-           ||
-          [B2]
-           ||
-          [B1]
+D: Door
+L: Locked
+K: Key
+B: Boss
+^: Up 
+v: Down
+||: North/South
+---: East/West

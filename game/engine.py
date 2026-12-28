@@ -11,6 +11,8 @@ def process_action(game_state, action:str) -> str:
         search_room(game_state)
     if action[0:7] == 'pick up':
         pickup_item(game_state)
+    if action in ['inv', 'inventory']:
+        return check_inventory(game_state)
     else:
         return 'Invalid action'
 
@@ -42,3 +44,10 @@ def search_room(game_state) -> str:
 
 def pickup_item(game_state) -> str:
     return 'Hero picked up item'
+
+def use_item(game_state) -> str:
+    return "Hero used item"
+
+def check_inventory(game_state) -> str:
+    inventory:list[str] = game_state.hero.inventory
+    return f'You have the following in your inventory: {", ".join(inventory)}'
