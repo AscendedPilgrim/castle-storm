@@ -13,6 +13,8 @@ def process_action(game_state, action:str) -> str:
         pickup_item(game_state)
     if action in ['inv', 'inventory']:
         return check_inventory(game_state)
+    if action[0:4] == 'use ':
+        return use_item(game_state, action[4:])
     else:
         return 'Invalid action'
 
@@ -45,9 +47,38 @@ def search_room(game_state) -> str:
 def pickup_item(game_state) -> str:
     return 'Hero picked up item'
 
-def use_item(game_state) -> str:
-    return "Hero used item"
+def use_item(game_state, item) -> str:
+    inventory:list[str] = [item.lower() for item in game_state.hero.inventory]
+    item = item.lower()
+    item_index:int = 0
+    message:str = ''
+    if item in inventory:
+        item_index = inventory.index(item)
+        if item == 'health potion':
+            heal_hero(game_state)
+            message = 'You have used a health potion'
+        elif item == 'mana potion':
+            recharge_hero(game_state)
+            message = 'You have used a mana potion'
+        del game_state.hero.inventory[item_index]
+        return message
+    else:
+        return 'No such item exists' 
 
 def check_inventory(game_state) -> str:
     inventory:list[str] = game_state.hero.inventory
     return f'You have the following in your inventory: {", ".join(inventory)}'
+
+def heal_hero(game_state):
+    current_health:int = game_state.hero.health
+    current_health += 50
+    if current_health > 100:
+        current_health = 100
+    game_state.hero.health = current_health
+
+def recharge_hero(game_state):
+    current_mana:int = game_state.hero.mana
+    current_mana += 100
+    if current_mana > 200:
+        current_mana = 200
+    game_state.hero.mana = current_mana

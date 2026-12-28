@@ -12,3 +12,4 @@ Phase Two: Work to be done after boot.dev course.
 - Improve character creation (Add customisable characters)
 - Save game feature
 - Load game feature
+- Amend potion use to factor in if already max then don't use potion. 
