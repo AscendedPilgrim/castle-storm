@@ -1,0 +1,14 @@
+Phase One (v1.0)
+- Merge directions & connections attribute and update the movement function
+- Add combat mechanics
+- Add pick up item function
+- Add use item function
+- Add enemies to rooms
+- Add floor 2 and boss room. 
+- Improve Action menu?? 
+
+Phase Two: Work to be done after boot.dev course. 
+- Start new version of Castle Storm (v2.0)
+- Improve character creation (Add customisable characters)
+- Save game feature
+- Load game feature
