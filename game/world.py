@@ -6,8 +6,8 @@ class Room:
     description:str
     directions:list[str]
     connections:dict[str, str]
-    enemy:str #May change this to a list if more than one enemy in a room is needed. 
     searched: bool
+    enemies:list[str] =  field(default_factory=list)
     items:list[str] = field(default_factory=list)
 
 
@@ -17,7 +17,7 @@ rooms:dict[str, Room] = {
         description = 'You gaze into the maw of the castle, its dark walls imposing',
         directions = ['north'],
         connections = {'n': 'b2'},
-        enemy = '',
+        enemies = [],
         searched = False
     ),
     "b2": Room(
@@ -25,7 +25,7 @@ rooms:dict[str, Room] = {
         description = 'You are inside the castle grounds. There is a set of great, double doors marking the entrance to the castle. A gateway with a portcullis marks the exit.',
         directions = ['north', 'south'],
         connections = {'n': 'b3', 's': 'b1'},
-        enemy = '',
+        enemies = [],
         searched = False
     ),
     "b3": Room(
@@ -33,7 +33,7 @@ rooms:dict[str, Room] = {
         description = 'You stand in the main hallway of the castle. Doors to both the east and west are closed, hiding their occupants. To the north, a corridor leads further into the castle.',
         directions = ['north', 'south', 'east', 'west'],
         connections = {'n': 'b4', 's': 'b2', 'e': 'c3', 'w': 'a3'},
-        enemy = '',
+        enemies = [],
         searched = False
     ),
     "b4": Room(
@@ -41,7 +41,7 @@ rooms:dict[str, Room] = {
         description = 'Two staircases on either side of the room ascend, meeting in the middle of the room like a glamorous archway.',
         directions = ['south', 'up'],
         connections = {'s': 'b3', 'u': 'Error'},
-        enemy = '',
+        enemies = [],
         searched = False
     ),
     "a3": Room(
@@ -49,7 +49,7 @@ rooms:dict[str, Room] = {
         description = 'A great table stretches the length of the room, it\'s surface set with plates as though awaiting guests',
         directions = ['east'],
         connections = {'e': 'b3'},
-        enemy = '',
+        enemies = [],
         searched = False
     ),
     "c3": Room(
@@ -57,7 +57,7 @@ rooms:dict[str, Room] = {
         description = 'The kitchen is empty, but food and drink cover the many shelves and counters. It is as though the cook just stepped away for a moment.',
         directions = ['north', 'west'],
         connections = {'n': 'c4', 'w': 'b3'},
-        enemy = '',
+        enemies = [],
         searched = False
     ),
     "c4": Room(
@@ -65,7 +65,7 @@ rooms:dict[str, Room] = {
         description = 'The larder contains even more food, from smoked sausages and hams dangling from the ceiling, to bags of potatoes and carrots hiding in the shadows under the shelves',
         directions = ['south'],
         connections = {'s': 'c3'},
-        enemy = '',
+        enemies = [],
         searched = False
     )
 }

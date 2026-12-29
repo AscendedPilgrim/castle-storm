@@ -8,7 +8,7 @@ def process_action(game_state, action:str) -> str:
     if action in ['a', 'attack']:
         attack(game_state)
     if action == 'search':
-        search_room(game_state)
+        return search_room(game_state)
     if action[0:7] == 'pick up':
         pickup_item(game_state)
     if action in ['inv', 'inventory']:
@@ -42,7 +42,14 @@ def attack(game_state) -> str:
     return 'Hero attacked'
 
 def search_room(game_state) -> str:
-    return 'Hero searched the room'
+    current_room:str = game_state.current_room
+    if getattr(current_room, 'enemies', []):
+        return 'There are enemies in this room. You cannot search it yet'
+    if current_room.searched == True:
+        return 'You have already searched this room'
+    else:
+        current_room.searched = True
+        return 'You search the room'
 
 def pickup_item(game_state) -> str:
     return 'Hero picked up item'

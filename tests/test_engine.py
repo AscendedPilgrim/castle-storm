@@ -13,19 +13,19 @@ class TestEngine(unittest.TestCase):
         self.rooms = {
             "Test Room": Room(
             name = 'Test Room 1',
-            description= 'Test Room',
-            directions= ['north', 'south'],
-            connections= {'n': 'Test Room 2', 's': 'south'},
-            enemy='',
-            searched=False
+            description = 'Test Room',
+            directions = ['north', 'south'],
+            connections = {'n': 'Test Room 2', 's': 'south'},
+            enemies = [],
+            searched = False
             ), 
             "Test Room 2": Room(
                 name = 'Test Room 2',
-                description= 'Test Room',
-                directions= ['north', 'south', 'west'],
-                connections= {'n': 'north', 's': 'Test Room 1', 'w': 'west'},
-                enemy='',
-                searched=False
+                description = 'Test Room',
+                directions = ['north', 'south', 'west'],
+                connections = {'n': 'north', 's': 'Test Room 1', 'w': 'west'},
+                enemies = [],
+                searched = False
             )
         }
         self.state = GameState(hero=self.hero, rooms=self.rooms)
@@ -45,6 +45,18 @@ class TestEngine(unittest.TestCase):
     def test_action_invalid_command(self):
         result_message:str = process_action(self.state, 'walking')
         self.assertEqual(result_message, 'Invalid action')
+
+    def test_action_search_room(self):
+        result_message:str = process_action(self.state, 'search')
+        self.assertEqual(result_message, 'You search the room')
+
+    def test_action_search_room_already_searched(self):
+        self.state.current_room.searched = True
+        result_message:str = process_action(self.state, 'search')
+        self.assertEqual(result_message, 'You have already searched this room')
+
+    def test_action_search_room_enemy(self):
+        pass
 
     def test_action_pickup(self):
         pass

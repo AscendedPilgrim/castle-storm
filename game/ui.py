@@ -44,9 +44,10 @@ def action_menu(game_state, message):
             action_list += f', ({each[0]}){each[1:]}'
 
     # Display any enemies - "You see {enemy} in the room"
-    if current_room.enemy != '':
-        print(f'You see a {current_room.enemy} in the room')
-        action_list += f'; Attack: {current_room.enemy}'
+    if current_room.enemies != []:
+        enemy_list:str = ", ".join(current_room.enemies)
+        print(f'You see a {enemy_list} in the room')
+        action_list += f'; Attack: {", ".join(current_room.enemies)}'
 
     # Display any items - If searched then "You find: list"
     if current_room.searched == True and current_room.items:

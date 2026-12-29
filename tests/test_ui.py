@@ -24,7 +24,7 @@ class ActionMenu (unittest.TestCase):
             description= 'Test Room',
             directions= ['north', 'south'],
             connections= {'n': 'north', 's': 'south'},
-            enemy='',
+            enemies=[],
             searched=False
         )
         actual_output = self.run_action_menu(room)
@@ -39,11 +39,11 @@ class ActionMenu (unittest.TestCase):
     def test_room_enemy_only(self):
         room = Room (
             name = 'Test Room 1',
-            description= 'Test Room',
-            directions= ['north', 'south'],
-            connections= {'n': 'north', 's': 'south'},
-            enemy='Goblin',
-            searched=False
+            description = 'Test Room',
+            directions = ['north', 'south'],
+            connections = {'n': 'north', 's': 'south'},
+            enemies = ['Goblin'],
+            searched = False
         )
         actual_output = self.run_action_menu(room)
         expected_output = (
@@ -61,7 +61,7 @@ class ActionMenu (unittest.TestCase):
             description= 'Test Room',
             directions= ['north', 'south'],
             connections= {'n': 'north', 's': 'south'},
-            enemy='',
+            enemies = [],
             searched=True,
             items=['Potion']
         )
@@ -81,7 +81,7 @@ class ActionMenu (unittest.TestCase):
             description= 'Test Room',
             directions= ['north', 'south'],
             connections= {'n': 'north', 's': 'south'},
-            enemy='',
+            enemies = [],
             searched=True,
             items=['Potion', 'Parchment', 'Orb']
         )
@@ -101,7 +101,7 @@ class ActionMenu (unittest.TestCase):
             description= 'Test Room',
             directions= ['north', 'south'],
             connections= {'n': 'north', 's': 'south'},
-            enemy='Goblin',
+            enemies = ['Goblin'],
             searched=True,
             items=['Potion']
         )
@@ -122,7 +122,7 @@ class ActionMenu (unittest.TestCase):
             description= 'Test Room',
             directions= ['north', 'south'],
             connections= {'n': 'north', 's': 'south'},
-            enemy='Goblin',
+            enemies = ['Goblin'],
             searched=False,
             items=['Potion']
         )
@@ -142,7 +142,7 @@ class ActionMenu (unittest.TestCase):
             description= 'Test Room',
             directions= ['north'],
             connections= {'n': 'north'},
-            enemy='',
+            enemies = [],
             searched=False
         )
         actual_output = self.run_action_menu(room)
@@ -160,7 +160,7 @@ class ActionMenu (unittest.TestCase):
             description= 'Test Room',
             directions= ['north', 'south'],
             connections= {'n': 'north', 's': 'south'},
-            enemy='',
+            enemies = [],
             searched=True,
             items=[]
         )

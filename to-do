@@ -3,8 +3,8 @@ Phase One (v1.0)
 - Add combat mechanics
 - Add pick up item function
 - Add use item function (DONE - for potions only)
-- Add enemies to rooms
-- Add floor 2 and boss room. 
+- Add enemies to rooms (Do after dir/con merge)
+- Add floor 2 and boss room (Do after dir/con merge) 
 - Improve Action menu?? 
 
 Phase Two: Work to be done after boot.dev course. 
