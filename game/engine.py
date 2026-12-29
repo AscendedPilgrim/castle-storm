@@ -6,11 +6,11 @@ def process_action(game_state, action:str) -> str:
     if action in ['n', 'north', 'e', 'east', 's', 'south', 'w', 'west', 'u', 'up', 'd', 'down']:
         return move_location(game_state, action)
     if action in ['a', 'attack']:
-        attack(game_state)
+        return attack(game_state)
     if action == 'search':
         return search_room(game_state)
     if action[0:7] == 'pick up':
-        pickup_item(game_state)
+        return pickup_item(game_state)
     if action in ['inv', 'inventory']:
         return check_inventory(game_state)
     if action[0:4] == 'use ':

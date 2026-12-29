@@ -34,7 +34,8 @@ rooms:dict[str, Room] = {
         directions = ['north', 'south', 'east', 'west'],
         connections = {'n': 'b4', 's': 'b2', 'e': 'c3', 'w': 'a3'},
         enemies = [],
-        searched = False
+        searched = False,
+        items = ['health potion']
     ),
     "b4": Room(
         name = "Staircase to next level",
