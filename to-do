@@ -2,7 +2,7 @@ Phase One (v1.0)
 - Merge directions & connections attribute and update the movement function
 - Add combat mechanics
 - Add pick up item function
-- Add use item function
+- Add use item function (DONE - for potions only)
 - Add enemies to rooms
 - Add floor 2 and boss room. 
 - Improve Action menu?? 
@@ -13,3 +13,10 @@ Phase Two: Work to be done after boot.dev course.
 - Save game feature
 - Load game feature
 - Amend potion use to factor in if already max then don't use potion. 
+- Re-organise the UI. E.g;-
+    Hero - Health, Mana
+    Room: Description
+    Enemies:
+    Items: If searched
+    Actions:
+    What do you want to do? 
