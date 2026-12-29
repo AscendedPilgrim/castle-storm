@@ -31,7 +31,7 @@ class ActionMenu (unittest.TestCase):
         expected_output = (
             'Test Room\n'
             'What would you like to do?\n'
-            'Move: (n)orth, (s)outh; Search; (Q)uit\n'
+            'Move: (n)orth, (s)outh; Search; (inv)entory; (Q)uit\n'
         )
         self.assertEqual(actual_output, expected_output)
 
@@ -49,7 +49,7 @@ class ActionMenu (unittest.TestCase):
             'Test Room\n'
             'You see a Goblin in the room\n'
             'What would you like to do?\n'
-            'Move: (n)orth, (s)outh; Attack: Goblin; Search; (Q)uit\n'
+            'Move: (n)orth, (s)outh; Attack: Goblin; Search; (inv)entory; (Q)uit\n'
         )
         self.assertEqual(actual_output, expected_output)
 
@@ -68,7 +68,7 @@ class ActionMenu (unittest.TestCase):
             'Test Room\n'
             'You have found: Potion\n'
             'What would you like to do?\n'
-            'Move: (n)orth, (s)outh; Pick up: Potion; (Q)uit\n'
+            'Move: (n)orth, (s)outh; Pick up: Potion; (inv)entory; (Q)uit\n'
         )
         self.assertEqual(actual_output, expected_output)
 
@@ -87,7 +87,7 @@ class ActionMenu (unittest.TestCase):
             'Test Room\n'
             'You have found: Potion, Parchment, Orb\n'
             'What would you like to do?\n'
-            'Move: (n)orth, (s)outh; Pick up: Potion, Parchment, Orb; (Q)uit\n'
+            'Move: (n)orth, (s)outh; Pick up: Potion, Parchment, Orb; (inv)entory; (Q)uit\n'
         )
         self.assertEqual(actual_output, expected_output)
 
@@ -107,7 +107,7 @@ class ActionMenu (unittest.TestCase):
             'You see a Goblin in the room\n'
             'You have found: Potion\n'
             'What would you like to do?\n'
-            'Move: (n)orth, (s)outh; Attack: Goblin; Pick up: Potion; (Q)uit\n'
+            'Move: (n)orth, (s)outh; Attack: Goblin; Pick up: Potion; (inv)entory; (Q)uit\n'
         )
         self.assertEqual(actual_output, expected_output)
 
@@ -126,7 +126,7 @@ class ActionMenu (unittest.TestCase):
             'Test Room\n'
             'You see a Goblin in the room\n'
             'What would you like to do?\n'
-            'Move: (n)orth, (s)outh; Attack: Goblin; Search; (Q)uit\n'
+            'Move: (n)orth, (s)outh; Attack: Goblin; Search; (inv)entory; (Q)uit\n'
         )
         self.assertEqual(actual_output, expected_output)
 
@@ -143,7 +143,7 @@ class ActionMenu (unittest.TestCase):
         expected_output = (
             'Test Room\n'
             'What would you like to do?\n'
-            'Move: (n)orth; Search; (Q)uit\n'
+            'Move: (n)orth; Search; (inv)entory; (Q)uit\n'
         )
         self.assertEqual(actual_output, expected_output)
 
@@ -161,6 +161,6 @@ class ActionMenu (unittest.TestCase):
         expected_output = (
             'Test Room\n'
             'What would you like to do?\n'
-            'Move: (n)orth, (s)outh; (Q)uit\n'
+            'Move: (n)orth, (s)outh; (inv)entory; (Q)uit\n'
         )
         self.assertEqual(actual_output, expected_output)

@@ -58,7 +58,7 @@ def action_menu(game_state, message):
     print('What would you like to do?')
 
     # List of available actions - Move: {list directions}, If enemy then Attack: enemy
-    action_list += '; (Q)uit'
+    action_list += '; (inv)entory; (Q)uit'
     print(action_list)
 
     # Do action

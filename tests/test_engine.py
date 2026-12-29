@@ -91,3 +91,8 @@ class TestEngine(unittest.TestCase):
         result_message:str = process_action(self.state, 'use mana potion')
         self.assertEqual(result_message, 'You have used a mana potion')
         self.assertEqual(self.hero.mana, 200)
+
+    def test_action_use_item_not_in_inventory(self):
+        self.hero.inventory = ['health potion']
+        result_message:str = process_action(self.state, 'use mana potion')
+        self.assertEqual(result_message, 'No such item exists')
