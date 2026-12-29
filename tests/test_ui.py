@@ -30,6 +30,7 @@ class ActionMenu (unittest.TestCase):
         actual_output = self.run_action_menu(room)
         expected_output = (
             'Test Room\n'
+            'Test Hero\'s status - Health: 100, Mana: 100\n'
             'What would you like to do?\n'
             'Move: (n)orth, (s)outh; Search; (inv)entory; (Q)uit\n'
         )
@@ -47,6 +48,7 @@ class ActionMenu (unittest.TestCase):
         actual_output = self.run_action_menu(room)
         expected_output = (
             'Test Room\n'
+            'Test Hero\'s status - Health: 100, Mana: 100\n'
             'You see a Goblin in the room\n'
             'What would you like to do?\n'
             'Move: (n)orth, (s)outh; Attack: Goblin; Search; (inv)entory; (Q)uit\n'
@@ -66,6 +68,7 @@ class ActionMenu (unittest.TestCase):
         actual_output = self.run_action_menu(room)
         expected_output = (
             'Test Room\n'
+            'Test Hero\'s status - Health: 100, Mana: 100\n'
             'You have found: Potion\n'
             'What would you like to do?\n'
             'Move: (n)orth, (s)outh; Pick up: Potion; (inv)entory; (Q)uit\n'
@@ -85,6 +88,7 @@ class ActionMenu (unittest.TestCase):
         actual_output = self.run_action_menu(room)
         expected_output = (
             'Test Room\n'
+            'Test Hero\'s status - Health: 100, Mana: 100\n'
             'You have found: Potion, Parchment, Orb\n'
             'What would you like to do?\n'
             'Move: (n)orth, (s)outh; Pick up: Potion, Parchment, Orb; (inv)entory; (Q)uit\n'
@@ -104,6 +108,7 @@ class ActionMenu (unittest.TestCase):
         actual_output = self.run_action_menu(room)
         expected_output = (
             'Test Room\n'
+            'Test Hero\'s status - Health: 100, Mana: 100\n'
             'You see a Goblin in the room\n'
             'You have found: Potion\n'
             'What would you like to do?\n'
@@ -124,6 +129,7 @@ class ActionMenu (unittest.TestCase):
         actual_output = self.run_action_menu(room)
         expected_output = (
             'Test Room\n'
+            'Test Hero\'s status - Health: 100, Mana: 100\n'
             'You see a Goblin in the room\n'
             'What would you like to do?\n'
             'Move: (n)orth, (s)outh; Attack: Goblin; Search; (inv)entory; (Q)uit\n'
@@ -142,6 +148,7 @@ class ActionMenu (unittest.TestCase):
         actual_output = self.run_action_menu(room)
         expected_output = (
             'Test Room\n'
+            'Test Hero\'s status - Health: 100, Mana: 100\n'
             'What would you like to do?\n'
             'Move: (n)orth; Search; (inv)entory; (Q)uit\n'
         )
@@ -160,6 +167,7 @@ class ActionMenu (unittest.TestCase):
         actual_output = self.run_action_menu(room)
         expected_output = (
             'Test Room\n'
+            'Test Hero\'s status - Health: 100, Mana: 100\n'
             'What would you like to do?\n'
             'Move: (n)orth, (s)outh; (inv)entory; (Q)uit\n'
         )
