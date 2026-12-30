@@ -6,7 +6,7 @@ Phase One (v1.0)
 - Add enemies to rooms (Do after dir/con merge)
 - Add floor 2 and boss room (Do after dir/con merge) 
 - Improve Action menu?? 
-    - Incorperate ansi colours into UI (allows text formatting in the terminal) Might be a big job going through everything. 
+    - Incorperate ansi colours into UI (allows text formatting in the terminal) Might be a big job going through everything
 
 Phase Two: Work to be done after boot.dev course. 
 - Start new version of Castle Storm (v2.0)
