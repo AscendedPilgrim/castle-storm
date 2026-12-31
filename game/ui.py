@@ -37,12 +37,7 @@ def action_menu(game_state, message):
     # Display hero status
     print(f'{game_state.hero.name}\'s status - Health: {game_state.hero.health}, Mana: {game_state.hero.mana}')
 
-    # Builds available directions into start of action list. 
-    # action_list:str = f'Move: ({current_room.directions[0][0]}){current_room.directions[0][1:]}'
-    # if len(current_room.directions) > 1:
-    #     for each in current_room.directions[1:]:
-    #         action_list += f', ({each[0]}){each[1:]}'
-
+    # Builds movement list
     action_list:str = current_room.move_prompt
 
     # Display any enemies - "You see {enemy} in the room"

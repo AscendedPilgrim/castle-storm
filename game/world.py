@@ -5,8 +5,8 @@ DIRECTION_LABELS = {
     's': '(s)outh',
     'w': '(w)est',
     'e': '(e)ast',
-    'up': 'up',
-    'down': 'down',
+    'u': 'up',
+    'd': 'down',
 }
 
 @dataclass

@@ -1,5 +1,5 @@
 Phase One (v1.0)
-- Merge directions & connections attribute and update the movement function
+- Merge directions & connections attribute and update the movement function (DONE)
 - Add combat mechanics
 - Add pick up item function
 - Add use item function (DONE - for potions only)
