@@ -1,5 +1,14 @@
 from dataclasses import dataclass, field
 
+DIRECTION_LABELS = {
+    'n': '(n)orth',
+    's': '(s)outh',
+    'w': '(w)est',
+    'e': '(e)ast',
+    'up': 'up',
+    'down': 'down',
+}
+
 @dataclass
 class Room:
     name: str
@@ -9,6 +18,11 @@ class Room:
     searched: bool
     enemies:list[str] =  field(default_factory=list)
     items:list[str] = field(default_factory=list)
+
+    @property
+    def move_prompt(self) -> str:
+        exits = [DIRECTION_LABELS[d] for d in self.connections]
+        return f"Move: {', '.join(exits)}"
 
 
 rooms:dict[str, Room] = {
