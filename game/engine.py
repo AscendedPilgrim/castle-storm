@@ -34,6 +34,10 @@ def move_location(game_state, direction) -> str:
                     direction_name = 'west'
                 case 'e':
                     direction_name = 'east'
+                case 'u':
+                    direction_name = 'up'
+                case 'd':
+                    direction_name = 'down'
         return f'You have moved {direction_name}'
     else:
         return 'Invalid direction'

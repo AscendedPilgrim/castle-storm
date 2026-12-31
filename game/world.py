@@ -50,7 +50,7 @@ rooms:dict[str, Room] = {
     "b4": Room(
         name = "Staircase to next level",
         description = 'Two staircases on either side of the room ascend, meeting in the middle of the room like a glamorous archway.',
-        connections = {'s': 'b3', 'u': 'Error'},
+        connections = {'s': 'b3'},
         enemies = [],
         searched = False
     ),
