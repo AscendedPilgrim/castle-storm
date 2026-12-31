@@ -14,7 +14,6 @@ class TestEngine(unittest.TestCase):
             "Test Room": Room(
             name = 'Test Room 1',
             description = 'Test Room',
-            directions = ['north', 'south'],
             connections = {'n': 'Test Room 2', 's': 'south'},
             enemies = [],
             searched = False
@@ -22,7 +21,6 @@ class TestEngine(unittest.TestCase):
             "Test Room 2": Room(
                 name = 'Test Room 2',
                 description = 'Test Room',
-                directions = ['north', 'south', 'west'],
                 connections = {'n': 'north', 's': 'Test Room 1', 'w': 'west'},
                 enemies = [],
                 searched = False

@@ -22,7 +22,6 @@ class ActionMenu (unittest.TestCase):
         room = Room (
             name = 'Test Room 1',
             description= 'Test Room',
-            directions= ['north', 'south'],
             connections= {'n': 'north', 's': 'south'},
             enemies=[],
             searched=False
@@ -40,7 +39,6 @@ class ActionMenu (unittest.TestCase):
         room = Room (
             name = 'Test Room 1',
             description = 'Test Room',
-            directions = ['north', 'south'],
             connections = {'n': 'north', 's': 'south'},
             enemies = ['Goblin'],
             searched = False
@@ -59,7 +57,6 @@ class ActionMenu (unittest.TestCase):
         room = Room (
             name = 'Test Room 1',
             description= 'Test Room',
-            directions= ['north', 'south'],
             connections= {'n': 'north', 's': 'south'},
             enemies = [],
             searched=True,
@@ -79,7 +76,6 @@ class ActionMenu (unittest.TestCase):
         room = Room (
             name = 'Test Room 1',
             description= 'Test Room',
-            directions= ['north', 'south'],
             connections= {'n': 'north', 's': 'south'},
             enemies = [],
             searched=True,
@@ -99,7 +95,6 @@ class ActionMenu (unittest.TestCase):
         room = Room (
             name = 'Test Room 1',
             description= 'Test Room',
-            directions= ['north', 'south'],
             connections= {'n': 'north', 's': 'south'},
             enemies = ['Goblin'],
             searched=True,
@@ -120,7 +115,6 @@ class ActionMenu (unittest.TestCase):
         room = Room (
             name = 'Test Room 1',
             description= 'Test Room',
-            directions= ['north', 'south'],
             connections= {'n': 'north', 's': 'south'},
             enemies = ['Goblin'],
             searched=False,
@@ -140,7 +134,6 @@ class ActionMenu (unittest.TestCase):
         room = Room (
             name = 'Test Room 1',
             description= 'Test Room',
-            directions= ['north'],
             connections= {'n': 'north'},
             enemies = [],
             searched=False
@@ -158,7 +151,6 @@ class ActionMenu (unittest.TestCase):
         room = Room (
             name = 'Test Room 1',
             description= 'Test Room',
-            directions= ['north', 'south'],
             connections= {'n': 'north', 's': 'south'},
             enemies = [],
             searched=True,
